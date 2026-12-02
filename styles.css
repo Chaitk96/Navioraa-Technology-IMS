@@ -1,0 +1,525 @@
+:root {
+  font-family: "DM Sans", sans-serif;
+  color: #192642;
+  background: #f7f9ff;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-ink: #192642;
+  --color-muted: #79849b;
+  --color-blue: #315efb;
+  --color-cyan: #10b8d5;
+  --color-green: #36c7a2;
+  --color-border: #e8edf5;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 15% 18%, rgb(175 235 226 / 25%), transparent 35%),
+    radial-gradient(ellipse at 88% 82%, rgb(201 214 255 / 26%), transparent 35%),
+    #f8faff;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgb(59 96 244 / 35%);
+  outline-offset: 3px;
+}
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  width: min(1240px, calc(100% - 96px));
+  min-height: 100vh;
+  margin-inline: auto;
+}
+
+/* Brand mark and heading */
+.brand-logo {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+  margin: 0 0 12px -5px;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+}
+
+.hero {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.78fr);
+  align-items: center;
+  gap: 80px;
+  padding-block: 64px 56px;
+}
+
+.intro {
+  padding-block: 14px;
+}
+
+.brand-wordmark {
+  display: flex;
+  align-items: baseline;
+  gap: 0.32em;
+  margin-bottom: 23px;
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+}
+
+.brand-name {
+  color: #101114;
+  font-size: 18px;
+  letter-spacing: 0.7px;
+}
+
+.brand-name-accent {
+  color: #12a9d5;
+  background: linear-gradient(100deg, #1754e8 0%, #0c91d8 58%, #14b9ce 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-type {
+  color: #101114;
+  font-family: "Manrope", sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+}
+
+.intro h1 {
+  position: relative;
+  margin: 0;
+  color: #1a2946;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(50px, 5.7vw, 76px);
+  font-weight: 800;
+  letter-spacing: -5px;
+  line-height: 1.03;
+}
+
+.title-accent {
+  color: #3761ee;
+  background: linear-gradient(96deg, #3462f8 5%, #238fda 50%, #14a98c 100%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.reflection {
+  display: block;
+  height: 25px;
+  overflow: hidden;
+  transform: scaleY(-1);
+  transform-origin: top;
+  opacity: 0.1;
+  filter: blur(0.7px);
+  mask-image: linear-gradient(transparent 3%, #000 96%);
+  color: #417af0;
+  font-size: clamp(50px, 5.7vw, 76px);
+  font-weight: 800;
+  letter-spacing: -5px;
+  line-height: 1.03;
+}
+
+/* Login form */
+.login-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.login-card {
+  position: relative;
+  width: min(100%, 430px);
+  padding: 37px 37px 23px;
+  border: 1px solid rgb(232 237 245 / 95%);
+  border-radius: 23px;
+  background: rgb(255 255 255 / 91%);
+  box-shadow:
+    0 20px 65px rgb(39 59 105 / 9%),
+    0 2px 8px rgb(39 59 105 / 2.5%);
+}
+
+.card-spark {
+  position: absolute;
+  top: 34px;
+  right: 34px;
+  color: #29b995;
+  font-size: 21px;
+}
+
+.card-heading h2 {
+  margin: 0;
+  color: #1d2b47;
+  font-family: "Manrope", sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+.card-heading p {
+  margin: 8px 0 25px;
+  color: #8490a3;
+  font-size: 13px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #34415c;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.input-wrap {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin-bottom: 19px;
+  padding-inline: 13px;
+  border: 1px solid #e4e9f2;
+  border-radius: 10px;
+  background: #fcfdff;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.input-wrap:focus-within {
+  border-color: #91a9ff;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgb(59 96 244 / 9%);
+}
+
+.input-wrap > svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #9aa5b8;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 10px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #25334e;
+  font-size: 12px;
+}
+
+.input-wrap input::placeholder {
+  color: #adb6c4;
+}
+
+.password-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.text-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #4265e9;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.text-link:hover,
+.help-note a:hover {
+  color: #1d46d1;
+  text-decoration: underline;
+}
+
+.reveal-button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 29px;
+  height: 34px;
+  border: 0;
+  background: none;
+  color: #939fb2;
+  cursor: pointer;
+}
+
+.reveal-button svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sign-in-button {
+  width: 100%;
+  height: 49px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(105deg, #3462f7, #4375f8 63%, #32bda5);
+  box-shadow: 0 7px 15px rgb(52 98 247 / 20%);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.sign-in-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 19px rgb(52 98 247 / 27%);
+}
+
+.form-message {
+  min-height: 0;
+  color: #347a69;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.form-message:not(:empty) {
+  padding-top: 10px;
+}
+
+.responsibility {
+  display: flex;
+  gap: 11px;
+  margin-top: 16px;
+  padding: 14px 13px;
+  border: 1px solid #e9f0ff;
+  border-radius: 10px;
+  background: linear-gradient(110deg, #f2f6ff, #f0fbf8);
+}
+
+.responsibility-icon {
+  flex: none;
+  padding-top: 1px;
+  color: #3867ed;
+  font-size: 15px;
+}
+
+.responsibility p {
+  margin: 0;
+  color: #748197;
+  font-size: 10px;
+  line-height: 1.65;
+}
+
+.responsibility p strong {
+  color: #36445e;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 19px;
+  color: #8793a6;
+  font-size: 10px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2ac88f;
+  box-shadow:
+    0 0 0 3px rgb(42 200 143 / 15%),
+    0 0 10px rgb(42 200 143 / 58%);
+}
+
+.help-note {
+  margin-top: 19px;
+  color: #838ea0;
+  font-size: 11px;
+}
+
+.help-note a {
+  margin-left: 3px;
+  color: #4164e8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.help-note a span {
+  margin-left: 2px;
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  align-items: center;
+  min-height: 66px;
+  border-top: 1px solid rgb(222 229 241 / 78%);
+  color: #8490a5;
+  font-size: 10px;
+}
+
+.footer-dot {
+  margin-inline: 10px;
+  color: #35bda0;
+  font-size: 17px;
+}
+
+.footer-spacer {
+  flex: 1;
+}
+
+.footer-crafted span {
+  margin-left: 4px;
+  color: #24b999;
+}
+
+/* Responsive layout */
+@media (min-width: 1400px) {
+  .hero {
+    gap: 108px;
+  }
+}
+
+@media (max-width: 900px) {
+  .page-shell {
+    width: min(760px, calc(100% - 52px));
+  }
+
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    gap: 36px;
+    padding-block: 47px;
+  }
+
+  .login-card {
+    padding: 31px 25px 21px;
+  }
+
+  .brand-logo {
+    width: min(100%, 370px);
+  }
+
+  .intro h1,
+  .reflection {
+    font-size: clamp(48px, 6.2vw, 64px);
+    letter-spacing: -3.7px;
+  }
+}
+
+@media (max-width: 660px) {
+  .page-shell {
+    width: min(440px, calc(100% - 38px));
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 27px;
+    padding-block: 30px 32px;
+  }
+
+  .intro {
+    padding-top: 0;
+  }
+
+  .brand-logo {
+    width: min(100%, 350px);
+    margin-bottom: 8px;
+  }
+
+  .brand-wordmark {
+    gap: 0.28em;
+    margin-bottom: 18px;
+  }
+
+  .brand-name,
+  .brand-type {
+    font-size: clamp(15px, 4.5vw, 18px);
+    letter-spacing: 0.04em;
+  }
+
+  .intro h1,
+  .reflection {
+    font-size: clamp(42px, 12vw, 64px);
+    letter-spacing: clamp(-3.8px, -0.8vw, -2.5px);
+  }
+
+  .reflection {
+    height: 19px;
+  }
+
+  .login-side {
+    align-items: stretch;
+  }
+
+  .login-card {
+    width: 100%;
+    padding: 27px 23px 21px;
+  }
+
+  .help-note {
+    text-align: center;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    min-height: 62px;
+    padding-top: 9px;
+    font-size: 9px;
+  }
+
+  .footer-spacer {
+    display: none;
+  }
+
+  .footer-crafted {
+    width: 100%;
+    padding-bottom: 11px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .page-shell {
+    width: calc(100% - 28px);
+  }
+
+  .login-card {
+    padding-inline: 21px;
+  }
+
+  .card-heading h2 {
+    font-size: 30px;
+  }
+
+  .input-wrap input {
+    font-size: 16px;
+  }
+}

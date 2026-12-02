@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f9ff" />
+    <meta
+      name="description"
+      content="Sign in to the Navioraa Technology Institute Management System."
+    />
+    <title>Navioraa Technology Institute Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" id="top" aria-labelledby="page-title">
+        <div class="intro">
+          <img
+            class="brand-logo"
+            src="assets/navioraa-logo.jpeg"
+            alt="Navioraa — Innovation Beyond Tomorrow"
+          />
+          <div class="brand-wordmark" aria-label="Navioraa Technology">
+            <span class="brand-name">NAVIORA<span class="brand-name-accent">A</span></span>
+            <span class="brand-type">TECHNOLOGY</span>
+          </div>
+          <h1 id="page-title">
+            Institute<br />Management
+            <span class="title-accent">System</span>
+            <span class="reflection" aria-hidden="true">System</span>
+          </h1>
+        </div>
+
+        <div class="login-side">
+          <section class="login-card" aria-labelledby="form-heading">
+            <span class="card-spark" aria-hidden="true">✳</span>
+            <div class="card-heading">
+              <h2 id="form-heading">Welcome back</h2>
+              <p>Sign in to pick up where you left off.</p>
+            </div>
+
+            <form id="login-form">
+              <label class="field-label" for="email">Email address</label>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="3.5" y="5.5" width="17" height="13" rx="3" />
+                  <path d="m5 7 7 5.5L19 7" />
+                </svg>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  placeholder="you@yourinstitution.edu"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+
+              <div class="password-label-row">
+                <label class="field-label" for="password">Password</label>
+                <button class="text-link" type="button" id="forgot-password">
+                  Forgot password?
+                </button>
+              </div>
+              <div class="input-wrap">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <rect x="4.5" y="10" width="15" height="11" rx="3" />
+                  <path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2" />
+                </svg>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  class="reveal-button"
+                  type="button"
+                  id="toggle-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path
+                      d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"
+                    />
+                    <circle cx="12" cy="12" r="2.5" />
+                  </svg>
+                </button>
+              </div>
+
+              <button class="sign-in-button" type="submit">Sign in</button>
+            </form>
+
+            <div
+              class="form-message"
+              id="form-message"
+              role="status"
+              aria-live="polite"
+            ></div>
+
+            <aside class="responsibility">
+              <span class="responsibility-icon" aria-hidden="true">✦</span>
+              <p>
+                <strong>Access with care.</strong> This space is entrusted to
+                you. Use your access thoughtfully and help keep your campus
+                community secure.
+              </p>
+            </aside>
+
+            <div class="card-bottom">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Protected campus access</span>
+            </div>
+          </section>
+
+          <p class="help-note">
+            Having trouble getting in?
+            <a href="mailto:support@navioraatechnology.com">
+              Contact your administrator <span aria-hidden="true">↗</span>
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>© 2026 Navioraa</span>
+        <span class="footer-dot" aria-hidden="true">·</span>
+        <span>Innovation Beyond Tomorrow</span>
+        <span class="footer-spacer" aria-hidden="true"></span>
+        <span class="footer-crafted">
+          Made for the people who make learning happen
+          <span aria-hidden="true">✳</span>
+        </span>
+      </footer>
+    </main>
+  </body>
+</html>
