@@ -6,8 +6,3 @@ A responsive, single-page login interface for Navioraa Technology's Institute Ma
 
 Open index.html in a modern browser, or serve this folder with any static web server.
 
-## Customize
-
-- Replace assets/navioraa-logo.jpeg to update the brand logo.
-- Update the support email in index.html for your campus administrator.
-- Connect script.js to your authentication and password reset services before using this screen for real accounts. The included form interactions are front-end only.
